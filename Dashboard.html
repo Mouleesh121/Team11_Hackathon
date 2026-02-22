@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-Theme Productivity Dashboard</title>
+    <style>
+        body{
+            background-color: whitesmoke;
+            margin: 0;
+            text-align: center;
+        }
+        h1{
+            background-color: lightblue;
+            width: 100%;
+            margin: 0;
+            padding: 10px;
+        }
+        h2{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #logincontainer{
+            padding: 20px;
+            background-color: black;
+            color: white;
+        }
+        input,button{
+            margin: 10px;
+            padding: 8px;
+        }
+        #taskList{
+            margin-top: 20px;
+        }
+        li{
+            list-style: none;
+            padding: 5px;
+            background: lightgray;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LIVE DASHBOARD</h1>
+    <h2>To Do List</h2>
+    <div id="logincontainer">
+        <label>Assign Your Task</label><br>
+        <input type="text" id="taskInput" placeholder="Enter Your Task"><br>
+        <button onclick="addTask()">Add Task</button>
+        <button onclick="markComplete()">Mark As Complete</button>
+        <button onclick="removeTask()">Delete Task</button>
+    </div>
+  <!--<div id="select1"
+        <button onclick()="toggletheme()">Select Theme</button>
+        <select>
+            <option>Light</option>
+            <option>Dark</option>
+            <option>Blue</option>
+            </option>
+        </select>
+    </div>
+    <div id="datetime">
+
+    </div>-->
+    <ul id="taskList"></ul>
+    <script>
+        function addTask(){
+            let task = document.getElementById("taskInput").value;
+            if(task === ""){
+                alert("Please enter a task");
+                return;
+            }
+            let li = document.createElement("li");
+            li.innerText = task;
+            document.getElementById("taskList").appendChild(li);
+            document.getElementById("taskInput").value = "";
+        }
+        function markComplete(){
+            let list = document.getElementById("taskList");
+            if(list.lastChild){
+                list.lastChild.style.textDecoration = "line-through";
+            }
+        }
+        function removeTask(){
+            let list = document.getElementById("taskList");
+            if(list.lastChild){
+                list.removeChild(list.lastChild);
+            }
+        }
+    </script>
+
+</body>
+</html>
